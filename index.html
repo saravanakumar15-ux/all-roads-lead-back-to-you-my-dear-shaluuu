@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Shaluuuuu 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root{
+  --pink:#ff79a8;
+  --soft:#ffc5dc;
+  --white:#fff8fc;
+  --glass:rgba(12,14,29,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Poppins,sans-serif;
+  color:var(--white);
+  background:#090b18;
+}
+
+/* ---------- Moonlit hill-station background ---------- */
+.sky{
+  position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(circle at 72% 16%,rgba(255,235,210,.12),transparent 9%),
+    linear-gradient(180deg,#080b1b 0%,#171a32 48%,#25233d 100%);
+  z-index:-5;
+}
+.moon{
+  position:absolute;width:150px;height:150px;border-radius:50%;
+  right:14%;top:9%;
+  background:radial-gradient(circle at 35% 32%,#fffdf1 0 8%,#f7e6c7 43%,#d9c5aa 100%);
+  box-shadow:0 0 35px 15px rgba(255,235,200,.16),0 0 90px 35px rgba(255,220,180,.08);
+}
+.moon:before,.moon:after{
+  content:"";position:absolute;border-radius:50%;background:rgba(160,140,120,.16);
+}
+.moon:before{width:23px;height:23px;left:32px;top:42px;box-shadow:54px 20px 0 5px rgba(160,140,120,.12),28px 72px 0 3px rgba(160,140,120,.13)}
+.moon:after{width:12px;height:12px;right:31px;top:32px;box-shadow:-12px 63px 0 2px rgba(160,140,120,.12)}
+
+.stars{position:absolute;inset:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+
+.mountain{
+  position:absolute;left:-8%;width:116%;height:44%;
+  bottom:8%;filter:blur(2px);
+  background:#111426;
+  clip-path:polygon(0 75%,9% 57%,16% 67%,25% 35%,32% 61%,41% 27%,49% 57%,57% 42%,66% 65%,75% 30%,84% 55%,93% 36%,100% 64%,100% 100%,0 100%);
+  opacity:.78;
+}
+.mountain.back{bottom:20%;opacity:.38;filter:blur(5px);transform:scale(1.08)}
+.mist{
+  position:absolute;left:-10%;width:120%;height:25%;bottom:23%;
+  background:linear-gradient(180deg,transparent,rgba(220,205,225,.12),transparent);
+  filter:blur(14px);opacity:.9;
+}
+.village{
+  position:absolute;bottom:20%;left:15%;right:12%;height:15%;
+  opacity:.8;filter:blur(1px);
+}
+.light{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px 2px #ffd98a}
+.hillground{
+  position:absolute;bottom:-15%;left:-5%;width:110%;height:35%;
+  background:linear-gradient(180deg,#141525,#080a13);
+  border-radius:50% 50% 0 0/25% 25% 0 0;
+}
+.blurveil{position:absolute;inset:0;background:rgba(8,10,23,.26);backdrop-filter:blur(.7px)}
+
+/* ---------- Interface ---------- */
+#app{height:100%;position:relative}
+.screen{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:34px 22px;opacity:0;pointer-events:none;transform:translateY(18px) scale(.985);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.screen.active{opacity:1;pointer-events:auto;transform:none}
+.card{
+  width:min(900px,94vw);max-height:88vh;overflow:auto;
+  padding:42px 30px;text-align:center;
+  background:var(--glass);border:1px solid rgba(255,255,255,.14);
+  border-radius:30px;box-shadow:0 25px 90px rgba(0,0,0,.38);
+  backdrop-filter:blur(13px);
+}
+.kicker{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#f4c8da}
+.title{font-family:"Great Vibes",cursive;font-size:clamp(62px,12vw,120px);font-weight:400;color:#ffd0e1;text-shadow:0 0 22px rgba(255,100,160,.45);line-height:1}
+.subtitle{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,4vw,34px);margin:18px 0;color:#fff4f9}
+.script{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vw,27px);line-height:1.5;color:#f8e9f0}
+.highlight{color:#ff9fc0}
+.quote{
+  margin:25px auto;max-width:650px;padding:20px 24px;
+  border-left:2px solid var(--pink);border-right:2px solid rgba(255,121,168,.45);
+  background:rgba(255,255,255,.045);border-radius:18px;
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;
+}
+.btnrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:27px}
+button{
+  border:1px solid rgba(255,255,255,.3);color:white;background:rgba(255,255,255,.07);
+  padding:13px 25px;border-radius:999px;font:500 14px Poppins;cursor:pointer;
+  transition:.25s ease;box-shadow:0 8px 25px rgba(0,0,0,.2)
+}
+button:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.primary{background:linear-gradient(135deg,#ff4f91,#ff86ae);border-color:transparent;box-shadow:0 10px 35px rgba(255,79,145,.3)}
+.big-heart{font-size:74px;filter:drop-shadow(0 0 20px rgba(255,100,160,.45));animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+.reason-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.reason{padding:22px 15px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}
+.reason b{display:block;color:#ffb2cb;margin-bottom:7px;font-size:17px}
+.reason span{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.25}
+
+.timeline{display:grid;gap:12px;text-align:left;margin:22px auto;max-width:700px}
+.memory{padding:16px 20px;border-radius:17px;background:rgba(255,255,255,.05);border-left:2px solid var(--pink)}
+.memory strong{color:#ffabc7}
+
+.proposal{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,7vw,70px);line-height:1.05;margin:18px 0}
+.note{font-size:12px;opacity:.7;margin-top:16px}
+
+#noBtn{position:relative}
+#musicPill{
+  position:fixed;left:18px;bottom:18px;z-index:10;
+  padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.38);
+  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  font-size:11px;color:#ffd4e3
+}
+#musicPill button{padding:7px 11px;font-size:11px;margin-left:5px}
+#progress{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:10;
+  display:flex;gap:7px
+}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.dot.active{width:22px;background:#ff82aa}
+.heart{position:fixed;bottom:-30px;font-size:18px;pointer-events:none;animation:floatUp linear forwards;z-index:1}
+@keyframes floatUp{
+  from{transform:translateY(0) translateX(0) rotate(0);opacity:0}
+  12%{opacity:.75}to{transform:translateY(-110vh) translateX(var(--drift)) rotate(30deg);opacity:0}
+}
+#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:20;opacity:0;pointer-events:none;padding:12px 20px;border-radius:999px;background:rgba(20,10,20,.72);border:1px solid rgba(255,150,190,.3);transition:.4s}
+#toast.show{opacity:1}
+
+
+.gallery-card{max-width:1050px}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:24px auto 8px;
+}
+.photo-grid figure{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+.photo-grid img{
+  display:block;
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  transition:transform .5s ease,filter .5s ease;
+}
+.photo-grid figure:hover img{transform:scale(1.06);filter:brightness(1.08)}
+.photo-grid figcaption{
+  padding:9px 7px 11px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:17px;
+  color:#ffe9f2;
+}
+
+@media(max-width:650px){
+  .card{padding:31px 18px;border-radius:24px}
+  .moon{width:105px;height:105px;right:12%;top:10%}
+  .reason-grid{grid-template-columns:1fr}
+  .photo-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .photo-grid img{height:125px}
+  .photo-grid figcaption{font-size:15px}
+  .screen{padding:28px 13px}
+  .title{font-size:70px}
+}
+</style>
+</head>
+<body>
+<div class="sky">
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <div class="mountain back"></div>
+  <div class="mountain"></div>
+  <div class="mist"></div>
+  <div class="village" id="village"></div>
+  <div class="hillground"></div>
+  <div class="blurveil"></div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="Thendralllllll_Ringtone.mp3" type="audio/mpeg">
+</audio>
+
+<div id="progress"></div>
+<div id="toast"></div>
+
+<div id="musicPill">
+  🎵 <span id="musicText">Our little song is waiting</span>
+  <button id="musicBtn">Play 💗</button>
+</div>
+
+<main id="app">
+  <section class="screen active">
+    <div class="card">
+      <div class="kicker">Under the same moon</div>
+      <div class="big-heart">♡</div>
+      <div class="title">Shaluuuuu</div>
+      <p class="subtitle">I brought you somewhere quiet… where the moon can hear me.</p>
+      <p class="script">There are a million stars above this hill, but somehow my eyes still look for <span class="highlight">you</span>.</p>
+      <div class="btnrow"><button class="primary next">Come closer, moonlight 🌙</button></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="card">
+      <div class="kicker">If beauty had a language</div>
+      <div class="title" style="font-size:72px">It would be you.</div>
+      <p class="script">The moon is beautiful because it never tries too hard. It simply appears in the darkness and makes everything feel softer.</p>
+      <div class="quote">“But when I look at you, even the moon feels like it is only a rehearsal for your beauty.”</div>
+      <p class="script">Your eyes have that quiet kind of magic… the kind that makes a noisy world feel peaceful. Your smile feels like moonlight falling over a cold hill station at midnight — gentle, rare, and impossible to forget.</p>
+      <div class="btnrow"><button class="primary next">Tell me more… 💗</button></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="card">
+      <div class="kicker">Why my heart chose you</div>
+      <div class="reason-grid">
+        <div class="reason"><b>🌙 Your Beauty</b><span>Not the loud kind. The kind that stays in my mind long after you've gone.</span></div>
+        <div class="reason"><b>✨ Your Soul</b><span>You make ordinary moments feel like memories I want to keep forever.</span></div>
+        <div class="reason"><b>🏔️ Your Presence</b><span>With you, even silence feels warm — like sitting beside a hill under a silver moon.</span></div>
+      </div>
+      <div class="quote">“If the moon has moonlight, then my life has you.”</div>
+      <div class="btnrow"><button class="primary next">One last thing…</button></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="card">
+      <div class="kicker">A little promise from me</div>
+      <div class="title" style="font-size:66px">For you, Shaluuuuu 💗</div>
+      <div class="timeline">
+        <div class="memory"><strong>When you're happy</strong><br>I'll be the person cheering the loudest.</div>
+        <div class="memory"><strong>When you're tired</strong><br>I'll be the quiet place where you can breathe.</div>
+        <div class="memory"><strong>When life gets dark</strong><br>I'll remind you that even the moon shines brightest in darkness.</div>
+        <div class="memory"><strong>Every ordinary day</strong><br>I'll try to make it feel a little more beautiful with you.</div>
+      </div>
+      <p class="script">I don't want just a beautiful chapter with you. <span class="highlight">I want to keep turning the pages.</span></p>
+      <div class="btnrow"><button class="primary next">Open the question 🌙</button></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="card">
+      <div class="kicker">Under this moon, with my whole heart</div>
+      <div class="big-heart">💗</div>
+      <div class="proposal">Shaluuuuu…<br>Will you be my forever?</div>
+      <p class="script">I could compare you to every beautiful thing in the sky… but honestly, I'd rather spend my life discovering new ways to tell you that <span class="highlight">you are my favorite.</span></p>
+      <div class="btnrow">
+        <button id="yesBtn" class="primary">Yes, Always 💗</button>
+        <button id="noBtn">No 😳</button>
+      </div>
+      <p class="note">Whatever your answer, I wanted you to know how deeply special you are to me.</p>
+    </div>
+  </section>
+
+
+  <section class="screen">
+    <div class="card gallery-card">
+      <div class="kicker">A few little moments</div>
+      <div class="title" style="font-size:68px">Our little universe 💗</div>
+      <p class="script">Different places, different moods, one feeling — <span class="highlight">you and me.</span></p>
+      <div class="photo-grid">
+        <figure><img src="proposal2.jpg" alt="Couple embracing at sunset"><figcaption>Warmth that feels like home</figcaption></figure>
+        <figure><img src="proposal3.jpg" alt="Couple under a moonlit sky"><figcaption>Under the same moon ✨</figcaption></figure>
+        <figure><img src="proposal4.jpg" alt="Romantic animated couple"><figcaption>Our soft little world</figcaption></figure>
+        <figure><img src="proposal5.jpg" alt="Animated couple"><figcaption>Two hearts, one story 🖤</figcaption></figure>
+        <figure><img src="proposal6.jpg" alt="Couple in a field at sunset"><figcaption>And every sunset after this</figcaption></figure>
+      </div>
+      <div class="btnrow"><button class="primary next">Now, my question… 💍</button></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="card">
+      <div class="big-heart">🌙💗</div>
+      <div class="kicker">She said yes</div>
+      <div class="title" style="font-size:74px">My Moonlight</div>
+      <p class="subtitle">Then let this be the beginning of our favorite story.</p>
+      <div class="quote">“I'll love you in quiet nights, loud laughs, sleepy mornings, unexpected adventures, and every little moment in between.”</div>
+      <p class="script">Look at the moon tonight and remember this: somewhere under the same sky, there is a heart that chose you — completely, intentionally, and with all its little pieces. 💗</p>
+      <div class="btnrow"><button id="replay">Replay our moonlight 🌙</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const screens = [...document.querySelectorAll(".screen")];
+const progress = document.getElementById("progress");
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicText = document.getElementById("musicText");
+const toast = document.getElementById("toast");
+let current = 0;
+let musicStarted = false;
+let noMoves = 0;
+
+function makeProgress(){
+  progress.innerHTML = screens.map((_,i)=>`<span class="dot ${i===0?'active':''}"></span>`).join("");
+}
+makeProgress();
+
+function goTo(index){
+  if(index<0 || index>=screens.length) return;
+  screens[current].classList.remove("active");
+  current=index;
+  screens[current].classList.add("active");
+  document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===current));
+  startMusic();
+}
+
+document.querySelectorAll(".next").forEach(btn=>btn.addEventListener("click",()=>goTo(current+1)));
+
+function startMusic(){
+  if(musicStarted) return;
+  music.play().then(()=>{
+    musicStarted=true;
+    musicText.textContent="Our song is playing 💗";
+    musicBtn.textContent="Pause";
+  }).catch(()=>{
+    musicText.textContent="Tap Play for our song";
+  });
+}
+musicBtn.addEventListener("click",()=>{
+  if(music.paused){
+    music.play().then(()=>{
+      musicStarted=true;
+      musicText.textContent="Our song is playing 💗";
+      musicBtn.textContent="Pause";
+    });
+  }else{
+    music.pause();
+    musicText.textContent="Our song is paused";
+    musicBtn.textContent="Play 💗";
+  }
+});
+
+function floatHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["♡","♥","💗","✦"][Math.floor(Math.random()*4)];
+  h.style.left=(Math.random()*100)+"vw";
+  h.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
+  h.style.animationDuration=(7+Math.random()*6)+"s";
+  h.style.opacity=.35+Math.random()*.45;
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),14000);
+}
+setInterval(floatHeart,700);
+
+for(let i=0;i<55;i++){
+  const s=document.createElement("span");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*70+"%";
+  s.style.animationDelay=Math.random()*3+"s";
+  document.getElementById("stars").appendChild(s);
+}
+for(let i=0;i<45;i++){
+  const l=document.createElement("span");
+  l.className="light";
+  l.style.left=Math.random()*100+"%";
+  l.style.top=Math.random()*100+"%";
+  l.style.opacity=.35+Math.random()*.65;
+  document.getElementById("village").appendChild(l);
+}
+
+function showToast(msg){
+  toast.textContent=msg;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),1800);
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter", dodgeNo);
+noBtn.addEventListener("touchstart",(e)=>{e.preventDefault();dodgeNo()},{passive:false});
+noBtn.addEventListener("click",()=>{
+  if(noMoves>=5) yesBtn.click();
+});
+
+function dodgeNo(){
+  noMoves++;
+  const x=(Math.random()-.5)*180;
+  const y=(Math.random()-.5)*80;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+  const msgs=[
+    "Are you sure? 😳",
+    "The moon says think again 🌙",
+    "My heart is still waiting… 💗",
+    "One more thought? 🥹",
+    "Okay okay… you caught me 😭💗"
+  ];
+  showToast(msgs[Math.min(noMoves-1,msgs.length-1)]);
+  if(noMoves>=5){
+    noBtn.textContent="Okay… YES 💗";
+    noBtn.style.transform="";
+  }
+}
+
+document.getElementById("yesBtn").addEventListener("click",()=>{
+  goTo(5);
+  for(let i=0;i<30;i++) setTimeout(floatHeart,i*80);
+});
+
+document.getElementById("replay").addEventListener("click",()=>{
+  noMoves=0;
+  noBtn.textContent="No 😳";
+  noBtn.style.transform="";
+  goTo(0);
+});
+
+window.addEventListener("pointerdown",startMusic,{once:true});
+</script>
+</body>
+</html>
